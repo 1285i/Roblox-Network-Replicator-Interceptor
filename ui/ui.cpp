@@ -8,7 +8,7 @@
 #include <vector>
 
 #include "../net/monitor.hpp"
-#include ../net_offsets.hpp"
+#include "../net_offsets.hpp"
 
 namespace net
 {
