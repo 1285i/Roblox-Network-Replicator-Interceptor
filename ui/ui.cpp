@@ -1,4 +1,4 @@
-#include "net_ui.hpp"
+#include "ui.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -7,8 +7,8 @@
 #include <string>
 #include <vector>
 
-#include "net_monitor.hpp"
-#include "net_offsets.hpp"
+#include "../net/monitor.hpp"
+#include ../net_offsets.hpp"
 
 namespace net
 {
