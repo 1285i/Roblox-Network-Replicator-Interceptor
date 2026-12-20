@@ -179,11 +179,9 @@ namespace net
                 {
                     ImGui::TextColored(color_amber, "Not connected");
                     ImGui::Spacing();
-                    ImGui::TextWrapped("Start RobloxPlayerBeta, join a game, then press Connect. The example scans private writable memory for the Network::Client vtable and checks the MegaReplicator vtable at Client+0x280.");
+                    ImGui::TextWrapped("open roblox");
                     ImGui::Spacing();
                     ImGui::BulletText("Build: %s", offsets::build);
-                    ImGui::BulletText("Read-only: the example does not write to the game.");
-                    ImGui::BulletText("The standalone app polls memory. Inbound events need the hook shown in the last tab.");
                 }
                 else if (!snapshot.client_ok)
                 {
@@ -191,7 +189,7 @@ namespace net
                     {
                         ImGui::TextColored(color_red, "Build mismatch");
                         ImGui::Spacing();
-                        ImGui::TextWrapped("This example is for build %s. The game reports build %s. The offsets do not match, so the example does not scan memory. Use the game version that matches the offsets, or get the offsets for the new build.", offsets::build, snapshot.version.c_str());
+                        ImGui::TextWrapped("This is for build %s. The game reports build %s.", offsets::build, snapshot.version.c_str());
                         ImGui::Spacing();
                         ImGui::BulletText("Module base: %s", hex(snapshot.base).c_str());
                         ImGui::BulletText("Module size: %s", hex(static_cast<std::uint64_t>(snapshot.module_size)).c_str());
@@ -200,7 +198,7 @@ namespace net
                     {
                         ImGui::TextColored(color_amber, "%s", snapshot.status.c_str());
                         ImGui::Spacing();
-                        ImGui::TextWrapped("The module is open, but the Network::Client object is not found yet. Join a game. The scan repeats every 2 seconds, or press Refresh now.");
+                        ImGui::TextWrapped("what??");
                         ImGui::Spacing();
                         ImGui::BulletText("Module base: %s", hex(snapshot.base).c_str());
                         ImGui::BulletText("Module size: %s", hex(static_cast<std::uint64_t>(snapshot.module_size)).c_str());
@@ -318,16 +316,6 @@ namespace net
                     ImGui::Spacing();
                     ImGui::TextDisabled("Last refresh: %.1f ms | Updated: %s ago", snapshot.last_refresh_ms,
                         format_age(snapshot.updated).c_str());
-
-                    ImGui::Spacing();
-                    ImGui::SeparatorText("What this shows");
-                    ImGui::BulletText("The 40-byte event table at MegaReplicator+0x5F0: every event name, class, and category that the client registered.");
-                    ImGui::BulletText("The Replicator vector at MegaReplicator+0x7C0 and the outbound queue in each Replicator. The Outbound tab keeps rows seen in the last %d seconds.", recent_window_seconds);
-                    ImGui::BulletText("The two shared outbound queues at MegaReplicator+0x840 and +0x858. The Shared tab keeps rows seen in the last %d seconds.", recent_window_seconds);
-                    ImGui::BulletText("The live log. Queue rows come from polling and pass the same checks. Inbound rows need a hook.");
-                    ImGui::Spacing();
-                    ImGui::TextDisabled("Read-only monitor. Argument contents past pointers were not decoded in the offset notes.");
-                    ImGui::TextDisabled("Offsets are valid only for build %s. Recheck after every update.", offsets::build);
                 }
             }
 
@@ -342,12 +330,10 @@ namespace net
             ImGui::InputTextWithHint("##entry_filter", "Filter event, class, or category", ui.entry_filter,
                 IM_ARRAYSIZE(ui.entry_filter));
             ImGui::SameLine();
-            ImGui::TextDisabled("%zu entries at MegaReplicator+0x5F0 (40 bytes each)", entry_count(snapshot));
-            ImGui::TextDisabled("Entry +0x20 points to a Reflection::EventDesc descriptor. Its fields point to the std::string objects for the event name, class, and category.");
 
             if (!snapshot.client_ok)
             {
-                empty_state("Waiting for Network::Client. Once the client object is found, the event entry table is read from MegaReplicator+0x5F0.");
+                empty_state("waiting for Network::Client.");
                 return;
             }
 
@@ -366,7 +352,7 @@ namespace net
             if (snapshot.entries == nullptr || snapshot.entries->empty())
             {
                 empty_state(snapshot.table.message.empty()
-                    ? "No event entries yet. Join a game so the client registers events."
+                    ? "no event entries yet."
                     : snapshot.table.message.c_str());
                 return;
             }
@@ -386,7 +372,7 @@ namespace net
 
             if (rows.empty())
             {
-                empty_state("No event entries match the filter.");
+                empty_state("no event entries match the filter");
                 return;
             }
 
@@ -465,7 +451,7 @@ namespace net
 
             if (snapshot.recent_outbound.empty())
             {
-                const std::string message = "No outbound EventInvocationItem seen yet. The per-Replicator queues also carry other item types (for example CFrameAcknowledgementItem); only EventInvocationItem rows appear here. Queues drain fast, so this tab keeps rows seen in the last " + std::to_string(recent_window_seconds) + " seconds. To catch every item, hook the builder base+0x4C90F80 and call poll_queues_now() (see the last tab).";
+                const std::string message = "deadass";
                 empty_state(message.c_str());
                 return;
             }
@@ -576,7 +562,7 @@ namespace net
 
             if (snapshot.recent_shared.empty())
             {
-                const std::string message = "No shared EventInvocationItem seen yet. The shared queues at MegaReplicator+0x840 and +0x858 drain very fast, so this tab keeps rows seen in the last " + std::to_string(recent_window_seconds) + " seconds. To catch every item, hook the builder base+0x4C90F80 and call poll_queues_now() (see the last tab). That hook covers the main builder path only. The notes also list the shared push helper base+0x4CB81B0 and a second push site base+0x4CBDEDB; this example does not hook those.";
+                const std::string message = "shared is empty just wait";
                 empty_state(message.c_str());
                 return;
             }
@@ -596,7 +582,7 @@ namespace net
 
             if (rows.empty())
             {
-                empty_state("No shared items match the filter.");
+                empty_state("no shared items match the filter");
                 return;
             }
 
@@ -688,7 +674,7 @@ namespace net
             if (snapshot.replicators.empty())
             {
                 empty_state(snapshot.replicators_message.empty()
-                    ? "No replicators yet. Join a game so a ClientReplicator exists."
+                    ? "no replicators yet"
                     : snapshot.replicators_message.c_str());
                 return;
             }
@@ -805,7 +791,7 @@ namespace net
             {
                 ImGui::TextColored(color_amber, "No inbound events yet.");
                 ImGui::SameLine();
-                ImGui::TextDisabled("Inbound items are transient. Hook base+0x4E24060 and call capture_inbound(item). See the last tab.");
+                ImGui::TextDisabled("u cant do this cause u need to hook");
             }
 
             const std::string filter = lower_ascii(ui.live_filter_text);
@@ -834,11 +820,11 @@ namespace net
             {
                 if (log.empty())
                 {
-                    empty_state("The live log is empty. Queue rows appear when an outbound item is still in a queue at poll time. Inbound rows need the hook.");
+                    empty_state("idk bro");
                 }
                 else
                 {
-                    empty_state("No live events match the filter.");
+                    empty_state("no live events match the filter");
                 }
                 return;
             }
