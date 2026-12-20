@@ -10,7 +10,7 @@
 #include <unordered_set>
 #include <vector>
 
-#include "process_memory.hpp"
+#include "../process_memory.hpp"
 
 namespace net
 {
