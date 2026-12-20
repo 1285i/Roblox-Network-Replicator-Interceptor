@@ -11,9 +11,9 @@
 #include <cstdio>
 #include <string>
 
-#include "net_monitor.hpp"
+#include "net/monitor.hpp"
 #include "net_offsets.hpp"
-#include "net_ui.hpp"
+#include "ui/ui.hpp"
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
