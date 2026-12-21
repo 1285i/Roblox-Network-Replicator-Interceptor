@@ -1,6 +1,6 @@
 # Roblox Network Replicator Interceptor
 
-#- This is for educational purposes only, im not liable for anything.
+This is for educational purposes only, im not liable for anything.
 
 ### Objects in easy words
 Roblox calls the sync of game state between the server and a client "replication" the first table shows the main network object, the 2nd shows the event definitions, items and their target
